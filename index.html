@@ -21,7 +21,7 @@
 <meta property="og:image" content="thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/DSEG7Classic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dseg7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@ a{color:inherit}
 }
 </style>
 <header class="top">
-  <a class="logo" href="#top"><img src="img/logo2.png" alt="דניאל – לדף הבית"></a>
+  <a class="logo" href="#top"><img src="logo2.png" alt="דניאל – לדף הבית"></a>
   <button class="mbtn" id="mbtn" aria-label="תפריט" aria-expanded="false" aria-controls="mnav"><span></span></button>
   <nav class="nav" id="mnav" aria-label="ניווט ראשי">
     <a href="#top" id="worksLink" aria-haspopup="dialog">עבודות</a><a href="#approach">ההשקפה שלי</a><a href="#about">עליי</a><a class="cta" href="#contact">דברו איתי</a>
@@ -172,10 +172,10 @@ html.nm .fl{animation:none}@media(prefers-reduced-motion:reduce){.fl{animation:n
 <section class="band" id="about" aria-label="קצת עליי">
   <div class="about">
     <div class="floaty" aria-label="תמונות אישיות">
-      <figure class="fl" style="--w:40%;--x:6%;--y:4%;--r:-4deg;--t:6s;--d:0s"><img loading="lazy" decoding="async" src="img/q1.webp" alt="דניאל בברצלונה"></figure>
-      <figure class="fl" style="--w:34%;--x:58%;--y:0%;--r:5deg;--t:7s;--d:-2s;--fx:-5px"><img loading="lazy" decoding="async" src="img/q2.webp" alt="דניאל מתחת לקשת סלע במדבר"></figure>
-      <figure class="fl" style="--w:36%;--x:14%;--y:56%;--r:3deg;--t:6.5s;--d:-4s;--fx:-3px"><img loading="lazy" decoding="async" src="img/q3.webp" alt="דניאל כילדה קטנה עם משקפי שמש"></figure>
-      <figure class="fl" style="--w:36%;--x:60%;--y:46%;--r:-5deg;--t:7.5s;--d:-1s"><img loading="lazy" decoding="async" src="img/q5.webp" alt="דניאל בהתנדבות במגן דוד אדום"></figure>
+      <figure class="fl" style="--w:40%;--x:6%;--y:4%;--r:-4deg;--t:6s;--d:0s"><img loading="lazy" decoding="async" src="q1.webp" alt="דניאל בברצלונה"></figure>
+      <figure class="fl" style="--w:34%;--x:58%;--y:0%;--r:5deg;--t:7s;--d:-2s;--fx:-5px"><img loading="lazy" decoding="async" src="q2.webp" alt="דניאל מתחת לקשת סלע במדבר"></figure>
+      <figure class="fl" style="--w:36%;--x:14%;--y:56%;--r:3deg;--t:6.5s;--d:-4s;--fx:-3px"><img loading="lazy" decoding="async" src="q3.webp" alt="דניאל כילדה קטנה עם משקפי שמש"></figure>
+      <figure class="fl" style="--w:36%;--x:60%;--y:46%;--r:-5deg;--t:7.5s;--d:-1s"><img loading="lazy" decoding="async" src="q5.webp" alt="דניאל בהתנדבות במגן דוד אדום"></figure>
     </div>
     <div class="txt">
       <h2 class="hi rv">אז היי :)</h2>
@@ -216,7 +216,7 @@ html.nm .msg .bub{transform:none;opacity:1}
 .kick{margin:0 0 14px;color:var(--soft);font-size:1rem;letter-spacing:.02em}
 .s3 h2{font-size:clamp(3.4rem,8vw,6.6rem);margin:18px 0 6px}
 .s3lede{font-size:clamp(1.1rem,1.8vw,1.35rem);color:#dfe5f1;max-width:40ch;margin:0}
-@font-face{font-family:'DSEG7 Classic';src:url(fonts/DSEG7Classic-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'DSEG7 Classic';src:url(dseg7.woff2) format('woff2');font-weight:700;font-display:swap}
 .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);width:100%;margin:clamp(34px,5vw,56px) 0 0}
 .beat{position:relative;overflow:hidden;padding:26px 22px 22px;border-radius:22px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 50px #0007,inset 0 1px 0 #ffffff1f;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s,background .5s}
 .beat::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff26 0%,#ffffff08 26%,transparent 42%)}
@@ -462,7 +462,7 @@ function buildWall(){
      if(b<bestB){bestB=b;bestA=A}}
     cells.forEach(([c,r])=>grid[c][r]=bestA[c+','+r])}}
   const buckets=grid.map(col=>col.filter(v=>v!=null));
-  wall.innerHTML=buckets.map(b=>'<div class="col">'+[...b,...b].map((i,k)=>`<button class="card" data-i="${i}" ${k>=b.length?'tabindex="-1" aria-hidden="true"':''} aria-label="הגדלת עיצוב: ${flat[i].c}"><img src="img/t/${flat[i].f}.webp" alt="עיצוב עבור ${flat[i].c}" decoding="async"></button>`).join('')+'</div>').join('');
+  wall.innerHTML=buckets.map(b=>'<div class="col">'+[...b,...b].map((i,k)=>`<button class="card" data-i="${i}" ${k>=b.length?'tabindex="-1" aria-hidden="true"':''} aria-label="הגדלת עיצוב: ${flat[i].c}"><img src="${flat[i].f}.webp" alt="עיצוב עבור ${flat[i].c}" decoding="async"></button>`).join('')+'</div>').join('');
   cols=[...wall.children];
 }
 function layoutWorks(){buildWall()}
@@ -475,7 +475,7 @@ function drawWorks(){
   $('fadeout').style.opacity=clamp((p-.82)/.18);{const mo=clamp((p-.9)/.07),mw=$('morewrap');mw.style.opacity=mo;mw.classList.toggle('on',mo>.5)}
 }
 let li=0;
-function openLb(i){li=(i+flat.length)%flat.length;const w=flat[li];$('lbImg').src=`img/${w.f}.webp`;$('lbImg').alt=`עיצוב עבור ${w.c}`;$('lbT').textContent=`${w.c} · ${li+1}/${flat.length}`;$('lb').classList.add('open');$('lbX').focus()}
+function openLb(i){li=(i+flat.length)%flat.length;const w=flat[li];$('lbImg').src=`${w.f}.webp`;$('lbImg').alt=`עיצוב עבור ${w.c}`;$('lbT').textContent=`${w.c} · ${li+1}/${flat.length}`;$('lb').classList.add('open');$('lbX').focus()}
 function closeLb(){$('lb').classList.remove('open')}
 wall.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)});
 $('lbX').onclick=closeLb;$('lbN').onclick=()=>openLb(li+1);$('lbP').onclick=()=>openLb(li-1);
@@ -520,7 +520,7 @@ love.addEventListener('mouseenter',()=>{if(!still())for(let i=0;i<6;i++)setTimeo
  function build(){const W=innerWidth,Hh=innerHeight,mob=W<700,g=mob?10:16,top=mob?76:80,bot=mob?58:62,H=Math.floor((Hh-top-bot-3*g)/4);
   const rows=[[],[],[],[]];order().forEach((v,k)=>rows[k%4].push(v));
   scene.innerHTML='<div class="hrows" style="top:'+top+'px;gap:'+g+'px">'+rows.map(r=>{let base=r.slice();while(base.length*H*.85<W*1.15)base=base.concat(r);
-   return '<div class="hrow" style="height:'+H+'px">'+[...base,...base].map((i,k)=>`<button class="card hcard" data-i="${i}" ${k>=r.length?'tabindex="-1" aria-hidden="true"':''} aria-label="הגדלת עיצוב: ${flat[i].c}" style="padding-inline-end:${g}px"><img src="img/t/${flat[i].f}.webp" alt="" decoding="async" draggable="false"></button>`).join('')+'</div>'}).join('')+'</div>';
+   return '<div class="hrow" style="height:'+H+'px">'+[...base,...base].map((i,k)=>`<button class="card hcard" data-i="${i}" ${k>=r.length?'tabindex="-1" aria-hidden="true"':''} aria-label="הגדלת עיצוב: ${flat[i].c}" style="padding-inline-end:${g}px"><img src="${flat[i].f}.webp" alt="" decoding="async" draggable="false"></button>`).join('')+'</div>'}).join('')+'</div>';
   cols=[...scene.querySelectorAll('.hrow')].map((c,i)=>{const o={c,pos:0,init:i*.23,hov:false,w:1};
    c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')o.hov=true});c.addEventListener('pointerleave',()=>o.hov=false);return o})}
  function frame(t){if(!open)return;const dt=Math.min(50,t-(last||t))/1000;last=t;const sp=innerWidth<700?38:55;
@@ -544,7 +544,7 @@ love.addEventListener('mouseenter',()=>{if(!still())for(let i=0;i<6;i++)setTimeo
 // דוגמה: {name:'שם הלקוח', role:'העסק', text:'מה שהלקוח כתב'}
 const reviews=[{name:'רעות',role:'מנכ"לית · סוואל דיגיטל',logo:'swell',text:'אחד הדברים שאני הכי מעריכה בעבודה עם דניאל הוא השילוב בין מקצועיות בלתי מתפשרת, יחסי אנוש מעולים ותחושה של שיתוף פעולה אמיתי. העיצובים שלה מדויקים ומוקפדים, היא מלאת סבלנות ותמיד מגיעה עם נכונות למצוא פתרונות. היא אחראית, נעימה, מחויבת ונותנת את השקט הזה שיש כשעובדים עם מישהי שיודעים שאפשר לסמוך עליה. ממליצה בחום!'},{name:'דני ארגמן',role:'מנהל סטודיו · המלין מדיה',logo:'hamelin',text:'דניאל עושה עבודה מעולה! היא קולטת מהר ניואנסים של מותגים ויש לה הבנה בפסיכולוגיה שיווקית, ככה שהעיצובים שלה לא רק (מאוד) יפים, הם גם מביאים ללקוחות שלנו תוצאות מעולות ורואים את זה בטבלאות ה-KPI\'s שלנו. אם יש לכם מזל והיא זמינה לעבודה, ממליץ בחום.'},{name:'אמיר',role:'מנכ"ל · סוואל דיגיטל',logo:'swell',text:'הכי כיף לעבוד איתך\nסופר מקצועית כנה ואמיתית\nמסודרת מאוד\nוהכי חשוב יצירתית'}];
 {const shown=reviews.length?reviews:[1,2,3].map(()=>null);const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- $('rgrid').innerHTML=shown.map((r,i)=>`<figure class="rv2${r?'':' empty'}" style="margin:0;--t:${7+i%3}s;--d:${-i*1.7}s;"><div class="who"><span class="av">${r?(r.logo?`<img src="img/${esc(r.logo)}.webp" alt="" loading="lazy">`:esc(r.name).charAt(0)):''}</span><div><b>${r?esc(r.name):'שם הלקוח'}</b><span>${r?esc(r.role||''):'העסק'}</span></div></div><p>${r?esc(r.text):'כאן תופיע חוות דעת של לקוח.'}</p></figure>`).join('')}
+ $('rgrid').innerHTML=shown.map((r,i)=>`<figure class="rv2${r?'':' empty'}" style="margin:0;--t:${7+i%3}s;--d:${-i*1.7}s;"><div class="who"><span class="av">${r?(r.logo?`<img src="${esc(r.logo)}.webp" alt="" loading="lazy">`:esc(r.name).charAt(0)):''}</span><div><b>${r?esc(r.name):'שם הלקוח'}</b><span>${r?esc(r.role||''):'העסק'}</span></div></div><p>${r?esc(r.text):'כאן תופיע חוות דעת של לקוח.'}</p></figure>`).join('')}
 /* ---------- loop ---------- */
 function tick(){drawWorks()}
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
