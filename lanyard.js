@@ -1209,7 +1209,7 @@ export function mountLanyard(container, opts = {}) {
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, host ? 1.5 : 2));
       if (host) renderer.setSize(Math.max(1, host.clientWidth), Math.max(1, host.clientHeight), false);
       else renderer.setSize(view.width, view.height, false);
       apply();

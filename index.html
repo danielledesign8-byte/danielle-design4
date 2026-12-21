@@ -6,7 +6,6 @@
 <title>דניאל חיים – מעצבת גרפית</title>
 <meta name="description" content="דניאל חיים – מעצבת גרפית פרילנסרית. עיצוב מודעות, פוסטים לרשתות ושלטים לעסקים, עיצובים שעוצרים את הגלילה.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"דניאל חיים","alternateName":"Danielle Haim","jobTitle":"מעצבת גרפית","email":"mailto:danielledesign8@gmail.com","sameAs":["https://instagram.com/daniellehaim8"]}</script>
-<meta name="claude:search" content="אתר תיק עבודות בסגנון סטוריטלינג של מעצבת גרפית: קיר עבודות תלת־ממדי מוטה שזז בגלילה כפתיחה, פרק אישי, השוואת לפני ואחרי בין עיצוב אנושי לעיצוב AI וטופס יצירת קשר. כחול כהה עם הדגשות ורודות.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -18,10 +17,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="דניאל חיים – מעצבת גרפית">
 <meta property="og:description" content="סטודיו קטן לרעיונות גדולים. עיצובים שעוצרים את הגלילה.">
-<meta property="og:image" content="thumb.png">
+<meta property="og:image" content="https://danielle-design4.vercel.app/thumb.png">
+<meta property="og:url" content="https://danielle-design4.vercel.app/">
+<meta property="og:locale" content="he_IL">
+<link rel="canonical" href="https://danielle-design4.vercel.app/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="dseg7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
@@ -80,6 +81,7 @@ html[lang=en] .wt h1,html[lang=en] h2{letter-spacing:-.01em}
 .tc-cap{position:absolute;top:0;left:0;z-index:3;margin:16px 0 0 14px;padding:5px 10px;border-radius:7px;background:#fff;color:#0b1220;font-size:12px;font-weight:700;line-height:16px;white-space:nowrap;opacity:0;pointer-events:none;transform-origin:0 0;box-shadow:0 8px 18px -8px #000a;direction:rtl}
 html[lang=en] .tc-cap{direction:ltr}
 html[lang=en] .tc .tc-face{direction:ltr}
+
 /* ---------- works ring (circular carousel, cylinder) ---------- */
 .ringsec{padding-top:0;margin-top:clamp(-40px,-3vw,0px);padding-bottom:clamp(20px,4vw,60px);overflow:hidden}
 .cc{position:relative;height:clamp(440px,44vw,600px);max-width:1400px;margin:0 auto;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;direction:ltr}
@@ -102,12 +104,7 @@ html[lang=en] .cc-cap{direction:ltr}
 .cc-n{font-size:.8rem;color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.08em;direction:ltr}
 
 @media(max-width:700px){.cc{height:300px}}
-.cgal{display:none}
 @media(max-width:700px){#ring.ringsec{display:none}}
-@media(max-width:700px){.ringsec .cc{display:none}
- .cgal{display:block;position:relative;height:600px;margin:0 calc(-1*max(5vw,18px))}
- .cgal .circular-gallery-label{direction:rtl;font-weight:700}
- html[lang=en] .cgal .circular-gallery-label{direction:ltr}}
 @keyframes ccT{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .mbtn{display:none}
 @media(max-width:640px){
@@ -232,7 +229,6 @@ html.nm .fl{animation:none}@media(prefers-reduced-motion:reduce){.fl{animation:n
     <div class="cc-view"><div class="cc-stage" id="ccStage"><div class="cc-cam" id="ccCam"><div class="cc-ring" id="ccRing"></div></div></div></div>
     <div class="sr" aria-live="polite" id="ccLive"></div>
   </div>
-  <div class="cgal" id="cgal" role="region" aria-roledescription="carousel" aria-label="גלריית עבודות"></div>
 </section>
 
 <style>
@@ -267,7 +263,6 @@ html.nm .msg .bub{transform:none;opacity:1}
 .kick{margin:0 0 14px;color:var(--soft);font-size:1rem;letter-spacing:.02em}
 .s3 h2{font-size:clamp(3.4rem,8vw,6.6rem);margin:18px 0 6px}
 .s3lede{font-size:clamp(1.1rem,1.8vw,1.35rem);color:#dfe5f1;max-width:40ch;margin:0}
-@font-face{font-family:'DSEG7 Classic';src:url(dseg7.woff2) format('woff2');font-weight:700;font-display:swap}
 .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);width:100%;margin:clamp(34px,5vw,56px) 0 0}
 .beat{position:relative;overflow:hidden;padding:26px 22px 22px;border-radius:22px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 50px #0007,inset 0 1px 0 #ffffff1f;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s,background .5s}
 .beat::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff26 0%,#ffffff08 26%,transparent 42%)}
@@ -308,9 +303,9 @@ html.nm .beat{transition:none}
 .hall .x{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:#060e20cc;color:#fff;font-size:1.3rem;cursor:pointer;backdrop-filter:blur(6px)}
 .hall .hint2{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;font-size:.9rem;pointer-events:none;opacity:0;transition:opacity 1s .9s;background:#02060fb3;padding:7px 16px;border-radius:99px;backdrop-filter:blur(6px);white-space:nowrap}
 .hall.in .hint2{opacity:1}
-.tt-plane{position:absolute;left:50%;top:50%;display:flex;align-items:flex-start;transform-style:preserve-3d;will-change:transform;direction:ltr}
+.tt-plane{position:absolute;left:50%;top:50%;display:flex;align-items:flex-start;transform-style:preserve-3d;direction:ltr}
 .tt-col{position:relative;flex:none;height:100%;overflow:visible;transform-style:preserve-3d}
-.tt-track{display:flex;flex-direction:column;will-change:transform;transform-style:preserve-3d}
+.tt-track{display:flex;flex-direction:column;transform-style:preserve-3d}
 .tt-tile{display:block;width:100%;flex:none;padding:0;border:0;background:#0b1220;border-radius:6px;overflow:hidden;cursor:zoom-in}
 .tt-tile:hover{transform:none}
 .tt-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;border-radius:0;box-shadow:none}
@@ -623,10 +618,10 @@ love.addEventListener('mouseenter',()=>{if(!still())for(let i=0;i<6;i++)setTimeo
  function order(){const src=[...wall.querySelectorAll('.col')].map(c=>{const a=[...c.querySelectorAll('.card')];return a.slice(0,a.length/2).map(b=>+b.dataset.i)});const all=[];for(let r=0;r<Math.max(...src.map(x=>x.length));r++)src.forEach(c=>{if(c[r]!=null)all.push(c[r])});return all}
  /* Tilted Tiles: a tilted wall of image columns scrolling past (React Bits Pro spec, natural image ratios) */
  const TAR={'bdo-1':1,'bdo-2':1,'bdo-3':1,'bdo-4':1,'bdo-5':1,'m01':1,'m02':.5625,'m03':.5625,'m04':.75,'m05':1.5,'m06':1,'m07':1,'m08':1,'m09':1,'n01':1,'n04':1,'n05':1,'n06':1,'n07':1,'n15':1,'n16':1,'n17':1,'n18':1,'shuk-1':1,'shuk-3':1.905,'x001':1};
- const TT={columns:16,mColumns:8,tilesPerColumn:5,rowGap:8,columnGap:8,rotateX:40,rotateY:16,rotateZ:-20,offsetX:-40,planeWidth:280,planeHeight:260,stagger:20,duration:45,fadeTop:22,parallax:3,hoverSlowdown:.6};
+ const TT={columns:16,mColumns:8,tilesPerColumn:5,rowGap:8,columnGap:8,rotateX:0,rotateY:0,rotateZ:0,offsetX:0,planeWidth:280,planeHeight:260,stagger:20,duration:45,fadeTop:22,parallax:0,hoverSlowdown:.6};
  let ttGeo=null;let ttPlane=null,ttPx=0,ttPy=0,ttDx=0,ttDy=0,ttHov=-1;
- function build(){const W=innerWidth,H=innerHeight,mob=W<700,n=mob?TT.mColumns:TT.columns;
-  const pw=W*TT.planeWidth/100,ph=H*TT.planeHeight/100,cw=(pw-(n-1)*TT.columnGap)/n;
+ function build(){const W=innerWidth,H=innerHeight,n=Math.max(3,Math.round(W/260));
+  const pw=W,ph=H*TT.planeHeight/100,cw=(pw-(n-1)*TT.columnGap)/n;
   const src=order(),K=i=>flat[i].k,q=src.slice();const cl=[];
   for(let c=0;c<n;c++){const prev=new Set((cl[c-1]||[]).map(K)),col=[];
    for(let t=0;t<TT.tilesPerColumn;t++){let idx=q.findIndex(i=>!prev.has(K(i))&&!col.some(j=>K(j)===K(i)));if(idx<0)idx=q.findIndex(i=>!col.includes(i));if(idx<0)idx=0;
@@ -813,15 +808,7 @@ apply();
   else if(e.key==='Enter'||e.key===' '){openLb(+cards[st.act].dataset.i);e.preventDefault()}});
  root.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const pp=180/(Math.PI*RAD*fit);st.tg=null;st.a-=e.deltaX*pp;st.v=-e.deltaX*pp*30;st.hold=performance.now()+1600},{passive:false});
  window.ccCaption=()=>caption();
- /* mobile: React Bits CircularGallery (vanilla port in js/circular-gallery.js) */
- {const box=$('cgal');let inst=null,loading=false;
-  const data=()=>items().map(fi=>({image:`${flat[fi].f}.webp`,text:cap(flat[fi]),alt:cap(flat[fi])}));
-  const mount=async()=>{if(inst||loading||getComputedStyle(box).display==='none')return;loading=true;
-   try{const m=await import('./circular-gallery.js');inst=m.mountCircularGallery(box,{items:data(),bend:3,textColor:'#ffffff',borderRadius:.05,scrollEase:.05,font:'bold 30px Heebo, Arial, sans-serif',
-    label:R.lang==='en'?'Works gallery':'גלריית עבודות',closeLabel:R.lang==='en'?'Close':'סגירה'})}catch(e){}loading=false};
-  new IntersectionObserver(es=>{if(es[0].isIntersecting)mount()},{rootMargin:'400px 0px'}).observe(box);
-  addEventListener('resize',()=>{if(!inst)mount()});
-  window.cgRefresh=()=>{if(inst){inst.destroy();inst=null;mount()}}}
+
 }
 }
 </script>
@@ -846,7 +833,7 @@ const T=[
  ['[data-t=ab1]','text','My name is Danielle Haim, I\'m engaged to Netanel and I\'m a graphic designer. I actually started out volunteering with Magen David Adom, served as a medic in the army, and was even sure I\'d keep going in that world after my service. But one thing led to another, I tried my hand at graphic design and'],
  ['[data-t=ab2]','text','fell in love.'],
  ['[data-t=ab3]','text','I discovered I have the ability to help business owners and create designs that stop the scroll, spark curiosity and draw people in. They say that when you work at something you love and it doesn\'t feel like work, you\'re in the right place.'],
- ['#hall','aria-label','All works'],['#ring','aria-label','More of my work'],['#cc','aria-label','Works carousel'],['#cgal','aria-label','Works gallery'],
+ ['#hall','aria-label','All works'],['#ring','aria-label','More of my work'],['#cc','aria-label','Works carousel'],
  ['.hint2','html','Click a work to enlarge<span class="dsk"> · Scroll the wheel to move a column</span><span class="mob"> · Drag a column up or down</span>'],
  ['#hallX','aria-label','Close works view'],
  ['#reviews','aria-label','Reviews'],
@@ -870,7 +857,7 @@ const put=(o,v)=>{if(o.prop==='text')o.el.textContent=v;else if(o.prop==='html')
 function setLang(l,save){const en=l==='en';R.lang=en?'en':'he';R.dir=en?'ltr':'rtl';
  items.forEach(o=>put(o,en?o.en:o.he));
  btn.textContent=en?'עב':'EN';btn.lang=en?'he':'en';btn.setAttribute('aria-label',en?'מעבר לעברית':'Switch to English');
- if(window.refillReviews)refillReviews();if(window.ccCaption)ccCaption();if(window.cgRefresh)cgRefresh();
+ if(window.refillReviews)refillReviews();if(window.ccCaption)ccCaption();
  if(save)try{localStorage.setItem('lang',l)}catch(e){}
  dispatchEvent(new Event('resize'))}
 btn.addEventListener('click',()=>setLang(R.lang==='en'?'he':'en',true));
@@ -894,6 +881,27 @@ const go=async()=>{if(started)return;started=true;
   mountLanyard(box,{host:layer,size:free?.6:.5,frontImage:'card-front.webp',backImage:'card-back.webp',strapImage:st,orientation:'landscape',finish:'matte',damping:free?.45:.6,breeze:calm?0:(free?.5:.22),intro:!calm})}
  catch(e){const im=new Image();im.className='ly-fallback';im.alt='';im.src='card-front.webp';box.append(im)}};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go()}},{rootMargin:'600px 0px'}).observe(box);
+</script>
+<script>
+/* ---------- confetti burst from the "more works" button ---------- */
+(()=>{const btn=document.getElementById('moreBtn');if(!btn)return;
+ const calm=()=>document.documentElement.classList.contains('nm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const C=['#ea0e5a','#ff5c93','#ffffff','#ffd166','#4cc9f0','#7b5cff'];
+ btn.addEventListener('click',()=>{if(calm())return;const r=btn.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
+  const cv=document.createElement('canvas'),dpr=Math.min(devicePixelRatio||1,2);cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200';
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;document.body.appendChild(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const P=[...Array(150)].map(()=>{const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.25,v=7+Math.random()*11;
+   return{x:ox+(Math.random()-.5)*r.width*.6,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*7,h:4+Math.random()*5,rot:Math.random()*6.28,vr:(Math.random()-.5)*.35,
+    flip:Math.random()*6.28,vf:.08+Math.random()*.18,col:C[Math.random()*C.length|0],round:Math.random()<.25,life:1}});
+  let last=performance.now();const t0=last;
+  const step=t=>{const dt=Math.min(2.5,(t-last)/16.67);last=t;c.clearRect(0,0,innerWidth,innerHeight);let alive=0;const age=(t-t0)/1000;
+   for(const p of P){p.vx*=Math.pow(.985,dt);p.vy=p.vy*Math.pow(.985,dt)+.32*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.flip+=p.vf*dt;
+    if(age>1.6)p.life-=.03*dt;if(p.life<=0||p.y>innerHeight+40)continue;alive++;
+    c.save();c.globalAlpha=Math.max(0,Math.min(1,p.life));c.translate(p.x,p.y);c.rotate(p.rot);c.scale(1,Math.cos(p.flip));c.fillStyle=p.col;
+    if(p.round){c.beginPath();c.arc(0,0,p.w/2.6,0,6.28);c.fill()}else c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}
+   if(alive&&age<4)requestAnimationFrame(step);else cv.remove()};
+  requestAnimationFrame(step)});
+})();
 </script>
 </body>
 </html>
