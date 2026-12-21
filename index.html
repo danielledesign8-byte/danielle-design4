@@ -69,15 +69,19 @@ html[lang=en] .wt h1,html[lang=en] h2{letter-spacing:-.01em}
 .tcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);max-width:1240px;margin:clamp(44px,6vw,70px) auto 0;align-items:stretch;padding-bottom:20px}
 @media(max-width:900px){#reviews{overflow:hidden}
  .tcgrid.tcrow{display:flex;gap:16px;width:max-content;max-width:none;margin-left:0;margin-right:auto;direction:ltr;padding:10px 0 28px;will-change:transform}
- .tcgrid.tcrow .tc{width:min(300px,78vw);flex:none;direction:rtl}
+ .tcgrid.tcrow .tc{width:min(250px,66vw);flex:none;direction:rtl}
+ .tcgrid.tcrow .rv2{padding:20px 18px 22px!important}
+ .tcgrid.tcrow .rv2 p{font-size:.9rem!important;line-height:1.55!important}
+ .tcgrid.tcrow .rv2 .who b,.tcgrid.tcrow .rv2 .who strong{font-size:1rem}
+ .tcgrid.tcrow .rv2::before{transform:scale(.8);transform-origin:top left}
  html[lang=en] .tcgrid.tcrow .tc{direction:ltr}}
 .tc{position:relative;margin:0;display:flex;perspective:900px;outline:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;min-height:100%}
 .tc[data-active]{z-index:2}
 .tc-sh{position:absolute;inset:0;background:#000000a0;filter:blur(22px);border-radius:26px;opacity:0;pointer-events:none;will-change:transform,opacity}
 .tc-b{position:relative;flex:1;transform-style:preserve-3d;will-change:transform}
-.tc .tc-face{text-align:start;width:100%!important;height:100%;margin:0!important;animation:none!important;align-self:auto!important;border-radius:26px!important;isolation:isolate;--tc-depth:18}
-.tc-face .who,.tc-face p{transform:translate3d(calc(var(--tc-px,0)*var(--tc-depth)*1px),calc(var(--tc-py,0)*var(--tc-depth)*1px),0)}
-.tc-face p{--tc-depth:10}
+.tc .tc-face{text-align:start;width:100%!important;height:100%;margin:0!important;animation:none!important;align-self:auto!important;border-radius:26px!important;isolation:isolate;--tc-depth:30}
+.tc-face .who{transform:translate3d(calc(var(--tc-px,0)*var(--tc-depth)*1px),calc(var(--tc-py,0)*var(--tc-depth)*1px),0)}
+.tc-face p{transform:none}
 .tc-gl{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(farthest-corner circle at var(--tc-gx,50%) var(--tc-gy,50%),rgba(255,255,255,calc(var(--tc-glare,0)*.34)) 0%,rgba(255,255,255,calc(var(--tc-glare,0)*.2)) 27%,rgba(255,255,255,calc(var(--tc-glare,0)*.035)) 45%,rgba(255,255,255,0) 60%)}
 .tc-edge{position:absolute;inset:0;z-index:7;box-sizing:border-box;padding:1px;border-radius:inherit;pointer-events:none;background:radial-gradient(farthest-side circle at var(--tc-gx,50%) var(--tc-gy,50%),rgba(255,255,255,calc(var(--tc-glare,0)*.85)) 0%,rgba(255,255,255,calc(var(--tc-glare,0)*.43)) 36%,rgba(255,255,255,calc(var(--tc-glare,0)*.02)) 72%,rgba(255,255,255,0) 85%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .tc:focus-visible .tc-face{box-shadow:inset 0 0 0 2px #ffffffb3}
@@ -110,6 +114,10 @@ html[lang=en] .cc-cap{direction:ltr}
 @media(max-width:700px){#ring.ringsec{display:none}}
 @keyframes ccT{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .mbtn{display:none}
+#gnav{margin-inline-start:auto;flex:none;font-family:inherit}
+#gnav .gooey-nav__link{font-weight:700}
+html.gn-on .top>#mnav{display:none}
+@media(max-width:640px){#gnav{display:none!important}html.gn-on .top>#mnav{display:none}html.gn-on .top.open>#mnav{display:flex}}
 @media(max-width:640px){
  .lang{height:44px;order:3}.mbtn{order:2}
  .mbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff30;background:#02060fcc;color:#fff;margin-inline-start:auto;cursor:pointer}
@@ -128,6 +136,7 @@ html[lang=en] .cc-cap{direction:ltr}
   <nav class="nav" id="mnav" aria-label="ניווט ראשי">
     <a href="#top" id="worksLink" aria-haspopup="dialog">עבודות</a><a href="#about">עליי</a><a class="cta" href="#contact">דברו איתי</a>
   </nav>
+  <nav id="gnav"></nav>
   <button class="lang" id="langBtn" type="button" lang="en" aria-label="Switch to English">EN</button>
 </header>
 
@@ -871,7 +880,7 @@ const put=(o,v)=>{if(o.prop==='text')o.el.textContent=v;else if(o.prop==='html')
 function setLang(l,save){const en=l==='en';R.lang=en?'en':'he';R.dir=en?'ltr':'rtl';
  items.forEach(o=>put(o,en?o.en:o.he));
  btn.textContent=en?'עב':'EN';btn.lang=en?'he':'en';btn.setAttribute('aria-label',en?'מעבר לעברית':'Switch to English');
- if(window.refillReviews)refillReviews();if(window.ccCaption)ccCaption();
+ if(window.refillReviews)refillReviews();if(window.gnavRefresh)gnavRefresh();if(window.ccCaption)ccCaption();
  if(save)try{localStorage.setItem('lang',l)}catch(e){}
  dispatchEvent(new Event('resize'))}
 btn.addEventListener('click',()=>setLang(R.lang==='en'?'he':'en',true));
@@ -915,6 +924,24 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go()}}
     if(p.round){c.beginPath();c.arc(0,0,p.w/2.6,0,6.28);c.fill()}else c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}
    if(alive&&age<4)requestAnimationFrame(step);else cv.remove()};
   requestAnimationFrame(step)});
+})();
+</script>
+<script type="module">
+/* ---------- desktop header: GooeyNav in brand pink ---------- */
+(async()=>{const host=document.getElementById('gnav');if(!host)return;
+ const links=[document.getElementById('worksLink'),document.querySelector('#mnav a[href="#about"]'),document.querySelector('#mnav a.cta')];
+ if(links.some(l=>!l))return;
+ try{const {mountGooeyNav}=await import('./gooey-nav.js');
+  const calm=document.documentElement.classList.contains('nm');
+  const nav=mountGooeyNav(host,{items:links.map(a=>({label:a.textContent.trim(),onSelect:()=>a.click()})),initialActiveIndex:0,theme:'dark',color:'#ea0e5a',size:'md',frame:true,
+   particleCount:15,spread:56,animationTime:calm?1:600,timeVariance:300,gooeyness:.5,wobble:.5,hoverEffect:true,label:document.getElementById('mnav').getAttribute('aria-label')});
+  document.documentElement.classList.add('gn-on');
+  window.gnavRefresh=()=>nav.setLabels(links.map(a=>a.textContent.trim()));
+  /* follow the page: works at the top, about in the middle, contact at the end */
+  const about=document.getElementById('about'),contact=document.getElementById('contact');let cur=0,tick=0;
+  const spy=()=>{tick=0;const y=innerHeight*.45;const i=contact.getBoundingClientRect().top<y?2:about.getBoundingClientRect().top<y?1:0;if(i!==cur){cur=i;nav.setActive(i)}};
+  addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(spy)},{passive:true});spy();
+ }catch(e){}
 })();
 </script>
 </body>
