@@ -369,7 +369,7 @@ html.nm .beat{transition:none}
 </style>
 <section class="band" id="reviews" aria-label="חוות דעת" style="overflow-x:clip;padding-top:clamp(10px,2vw,30px)">
   <div class="revs">
-    <h2 class="rv">אז אחרי שראית את העבודות שלי והכרת אותי,<br><em>זה מה שמספרים עליי</em></h2>
+    <h2 class="rv"><span class="hd">אז אחרי שראית את העבודות שלי והכרת אותי, <br><em>זה מה שמספרים עליי</em></span><span class="hm">מה מספרים עליי?</span></h2>
     <div class="tcgrid" id="rgrid"></div>
     <p class="trnote">Translated from Hebrew</p>
     
@@ -399,7 +399,7 @@ html.nm .cmp{animation:none}@media (prefers-reduced-motion:reduce){.cmp{animatio
   <div class="aiv">
     <div>
       <h2 class="rv">תפסיק להיראות <em>כמו כולם!</em></h2>
-      <p class="rv" data-t="ai1">הדבר החשוב ביותר בשיווק הוא להיות פרט נוף בודד.<br>כשבן אדם גולל ברשתות והכל נראה אותו דבר, הגלילה פשוט ממשיכה.<br>איך ישימו לב לפרסום שלך כשהוא נראה בדיוק כמו של כולם?<br>עד שיש את האחד הזה, שנראה שונה. הוא לא חייב להיות הכי צועק, הכי קולני, בצבעים הכי נועזים, מספיק שהוא לא נראה&nbsp;שבלונת&nbsp;AI.</p>
+      <p class="rv" data-t="ai1">הדבר החשוב ביותר בשיווק הוא להיות פרט נוף בודד. <br>כשבן אדם גולל ברשתות והכל נראה אותו דבר, הגלילה פשוט ממשיכה. <br>איך ישימו לב לפרסום שלך כשהוא נראה בדיוק כמו של כולם? <br>עד שיש את האחד הזה, שנראה שונה. הוא לא חייב להיות הכי צועק, הכי קולני, בצבעים הכי נועזים, מספיק שהוא לא נראה&nbsp;שבלונת&nbsp;AI.</p>
     </div>
     <div class="cmp rv" id="cmp" tabindex="0" role="slider" aria-label="השוואה: שבלונת AI מול העיצוב שלי" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
       <img src="cmp-me.webp" alt="העיצוב שלי – משרד להשכרה, Sahar Group" width="900" height="1125" loading="lazy" decoding="async">
@@ -459,7 +459,7 @@ footer{padding-bottom:90px!important;border-top:1px solid var(--line);padding:26
 </style>
 <section class="band" id="contact" aria-label="יצירת קשר" style="padding-bottom:140px">
   <div class="contact">
-    <h2 class="rv">כתבו לי וביחד ניצור<br><em>עיצובים שעוצרים את הגלילה.</em></h2>
+    <h2 class="rv">כתבו לי וביחד ניצור <br><em>עיצובים שעוצרים את הגלילה.</em></h2>
     
     <div class="tools" id="tools">
       <a class="tool" href="https://wa.me/972525888967" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ" style="--c:#25d366;--in:#06281a;--t:#25d366;--dl:0s;--glow:#25d36680"><span class="ic"><span class="g"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.2-.2z"/></svg></span></span></a>
@@ -628,7 +628,7 @@ function drawWorks(){
   const hs=cols.map(c=>c.scrollHeight/2),hm=Math.max(...hs);
   cols.forEach((c,i)=>{const h=hs[i],y=i%2?1.2*h-p*h*.45:.8*h+p*h*.45;c.style.transform=`translateY(${hm-y}px)`});
   $('wt').style.opacity=1-clamp(scrollY/300);$('dim').style.opacity=.8*(1-clamp(scrollY/280));
-  $('fadeout').style.opacity=clamp((p-.82)/.18);{const mo=clamp((p-.9)/.07),mw=$('morewrap');mw.style.opacity=mo;mw.classList.toggle('on',mo>.5)}
+  const mb=innerWidth<700;$('fadeout').style.opacity=mb?.75*clamp((p-.9)/.1):clamp((p-.82)/.18);{const mo=clamp((p-(mb?.84:.9))/.07),mw=$('morewrap');mw.style.opacity=mo;mw.classList.toggle('on',mo>.5)}
 }
 let li=0;
 function openLb(i){li=(i+flat.length)%flat.length;const w=flat[li];$('lbImg').src=`${w.f}.webp`;$('lbImg').alt=(R.lang==='en'?'Design for ':'עיצוב עבור ')+cap(w);$('lbT').textContent=`${cap(w)} · ${li+1}/${flat.length}`;$('lb').classList.add('open');$('lbX').focus()}
@@ -911,14 +911,14 @@ const T=[
  ['.hint2','html','Click a work to enlarge<span class="dsk"> · Scroll the wheel to move a column</span><span class="mob"> · Drag a column up or down</span>'],
  ['#hallX','aria-label','Close works view'],
  ['#reviews','aria-label','Reviews'],
- ['#reviews h2','html','Now that you\'ve seen my work and gotten to know me,<br><em>here\'s what people say about me</em>'],
+ ['#reviews h2','html','<span class="hd">Now that you\'ve seen my work and gotten to know me, <br><em>here\'s what people say about me</em></span><span class="hm">What do people say about me?</span>'],
  ['#aiera','aria-label','Standing out in the age of AI'],
  ['#aiera h2','html','Stop looking <em>like everyone else!</em>'],
- ['[data-t=ai1]','html','The most important thing in marketing is to stand out from the crowd.<br>When someone scrolls through social media and everything looks the same, the scroll just keeps going.<br>How will anyone notice your ad when it looks exactly like everyone else\'s?<br>Until there\'s that one that looks different. It doesn\'t have to be the loudest, the noisiest, in the boldest colors – it\'s enough that it doesn\'t look like&nbsp;an&nbsp;AI&nbsp;template.'],
+ ['[data-t=ai1]','html','The most important thing in marketing is to stand out from the crowd. <br>When someone scrolls through social media and everything looks the same, the scroll just keeps going. <br>How will anyone notice your ad when it looks exactly like everyone else\'s? <br>Until there\'s that one that looks different. It doesn\'t have to be the loudest, the noisiest, in the boldest colors – it\'s enough that it doesn\'t look like&nbsp;an&nbsp;AI&nbsp;template.'],
  ['#cmp','aria-label','Comparison: AI template vs. my design'],['[data-t=cmpA]','text','AI template'],['[data-t=cmpB]','text','My design'],
  ['#cmp img:nth-child(1)','alt','My design – office for rent, Sahar Group'],['#cmp img:nth-child(2)','alt','A generic AI-template style ad'],
  ['#contact','aria-label','Contact'],
- ['#contact h2','html','Write to me and together we\'ll create<br><em>designs that stop the scroll.</em>'],
+ ['#contact h2','html','Write to me and together we\'ll create <br><em>designs that stop the scroll.</em>'],
  ['#tools a[href^="https://wa.me"]','aria-label','Message me on WhatsApp'],['#tools a[href*="instagram"]','aria-label','My Instagram'],
  ['#tools a[href*="facebook"]','aria-label','Chat on Facebook'],['#tools a[href^="mailto"]','aria-label','Send an email'],['#tools a[href*="tiktok"]','aria-label','My TikTok'],
  ['footer>span','text','© Danielle Haim · Graphic Design'],['footer .legal','aria-label','Legal information'],
@@ -1000,5 +1000,24 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go()}}
  }catch(e){}
 })();
 </script>
+<style id="mobfix">
+#reviews h2 .hm{display:none}
+@media(max-width:700px){#reviews h2 .hd{display:none}#reviews h2 .hm{display:inline}.cmp{max-width:min(78%,300px)}}
+/* headings wrap only when the line is full */
+h1,h2,h3{text-wrap:wrap}
+@media(max-width:700px){
+ .band{padding-top:44px;padding-bottom:44px}
+ #about{padding-top:24px}
+ .works{height:230vh}
+ h2 br{display:none}
+ .contact h2 em{white-space:normal}
+ .contact h2{font-size:clamp(2rem,10.6vw,2.7rem)}
+ #reviews h2{font-size:clamp(2.3rem,10.5vw,2.9rem);text-align:start;margin-inline:0}
+ .aiv p{text-wrap:wrap}.aiv p br{display:none}
+ .tcgrid.tcrow .tc{width:min(330px,84vw)}
+ .tcgrid.tcrow .rv2{padding:18px 18px 18px!important}
+ .tcgrid.tcrow .rv2 p{font-size:.88rem!important;line-height:1.5!important}
+}
+</style>
 </body>
 </html>
