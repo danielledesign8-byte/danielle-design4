@@ -135,7 +135,7 @@ html.gn-on .top>#mnav{display:none}
   <a class="logo" href="#top"><img src="logo2.png" alt="דניאל – לדף הבית"></a>
   <button class="mbtn" id="mbtn" aria-label="תפריט" aria-expanded="false" aria-controls="mnav"><span></span></button>
   <nav class="nav" id="mnav" aria-label="ניווט ראשי">
-    <a href="#top" id="worksLink" aria-haspopup="dialog">עבודות</a><a href="#about">עליי</a><a class="cta" href="#contact">דברו איתי</a>
+    <a href="#top" id="worksLink" aria-haspopup="dialog">עבודות</a><a href="#about">עליי</a><a class="cta" href="#contact">ליצירת קשר</a>
   </nav>
   <nav id="gnav"></nav>
   <button class="lang" id="langBtn" type="button" lang="en" aria-label="Switch to English">EN</button>
@@ -369,13 +369,59 @@ html.nm .beat{transition:none}
 </style>
 <section class="band" id="reviews" aria-label="חוות דעת" style="overflow-x:clip;padding-top:clamp(10px,2vw,30px)">
   <div class="revs">
-    <h2 class="rv">אז אחרי שראיתם את העבודות שלי והכרתם אותי,<br><em>זה מה שמספרים עליי</em></h2>
+    <h2 class="rv">אז אחרי שראית את העבודות שלי והכרת אותי,<br><em>זה מה שמספרים עליי</em></h2>
     <div class="tcgrid" id="rgrid"></div>
     <p class="trnote">Translated from Hebrew</p>
     
   </div>
 </section>
 
+<style>
+.aiv{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,90px);align-items:center}
+.aiv h2{font-size:clamp(2.4rem,5.6vw,5.4rem)}
+.aiv p{font-size:clamp(1.05rem,1.3vw,1.22rem);line-height:1.75;color:#dfe5f1;margin:22px 0 0;max-width:54ch;text-wrap:pretty}
+.cmp{position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:4/5;border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 24px 60px -30px #000;--p:50%;outline:none}
+.cmp{animation:cmpFloat 6s ease-in-out infinite}
+@keyframes cmpFloat{0%,100%{translate:0 0;box-shadow:0 24px 60px -30px #000}50%{translate:0 -12px;box-shadow:0 38px 70px -34px #000}}
+html.nm .cmp{animation:none}@media (prefers-reduced-motion:reduce){.cmp{animation:none}}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.cmp .cmp-top{clip-path:inset(0 0 0 var(--p))}
+.cmp-l,.cmp-n{position:absolute;top:12px;padding:5px 11px;border-radius:99px;font-size:.78rem;font-weight:600;line-height:1.2;background:rgba(40,42,48,.72);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.cmp-l.r{right:12px}.cmp-l.l{left:12px}
+.cmp-n{left:var(--p);transform:translateX(-50%);direction:ltr;font-variant-numeric:tabular-nums;background:rgba(30,40,60,.8)}
+.cmp-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:rgba(255,255,255,.95);box-shadow:0 0 6px rgba(0,0,0,.35);pointer-events:none}
+.cmp-h i{position:absolute;top:50%;left:50%;width:14px;height:36px;transform:translate(-50%,-50%);border-radius:99px;background:rgba(255,255,255,.18);border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:transform .2s}
+.cmp.drag .cmp-h i,.cmp:focus-visible .cmp-h i{transform:translate(-50%,-50%) scale(1.1)}
+.cmp:focus-visible{box-shadow:0 0 0 3px var(--pink),0 24px 60px -30px #000}
+@media(max-width:700px){.aiv{grid-template-columns:1fr;gap:34px}.aiv h2{font-size:clamp(1.8rem,12vw,3.6rem)}.cmp{max-width:min(100%,400px)}}
+</style>
+<section class="band" id="aiera" aria-label="לבלוט בעידן ה-AI">
+  <div class="aiv">
+    <div>
+      <h2 class="rv">תפסיק להיראות <em>כמו כולם!</em></h2>
+      <p class="rv" data-t="ai1">הדבר החשוב ביותר בשיווק הוא להיות פרט נוף בודד.<br>כשבן אדם גולל ברשתות והכל נראה אותו דבר, הגלילה פשוט ממשיכה.<br>איך ישימו לב לפרסום שלך כשהוא נראה בדיוק כמו של כולם?<br>עד שיש את האחד הזה, שנראה שונה. הוא לא חייב להיות הכי צועק, הכי קולני, בצבעים הכי נועזים, מספיק שהוא לא נראה&nbsp;שבלונת&nbsp;AI.</p>
+    </div>
+    <div class="cmp rv" id="cmp" tabindex="0" role="slider" aria-label="השוואה: שבלונת AI מול העיצוב שלי" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img src="cmp-me.webp" alt="העיצוב שלי – משרד להשכרה, Sahar Group" width="900" height="1125" loading="lazy" decoding="async">
+      <img class="cmp-top" src="cmp-ai.webp" alt="מודעה גנרית בסגנון שבלונת AI" width="900" height="1125" loading="lazy" decoding="async">
+      <span class="cmp-l r" data-t="cmpA">שבלונת AI</span><span class="cmp-l l" data-t="cmpB">העיצוב שלי</span>
+      <span class="cmp-h" aria-hidden="true"><i></i></span>
+    </div>
+  </div>
+</section>
+<script>
+{const c=document.getElementById('cmp');if(c){let p=50,drag=false,touched=false,raf=0;
+ const set=v=>{p=Math.max(0,Math.min(100,v));c.style.setProperty('--p',p+'%');c.setAttribute('aria-valuenow',Math.round(p));const lr=c.querySelector('.r'),ll=c.querySelector('.l'),W=c.offsetWidth||1,x=p/100*W;lr.style.opacity=x>W-lr.offsetWidth-20?0:1;ll.style.opacity=x<ll.offsetWidth+20?0:1};
+ const at=e=>{const r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+ c.addEventListener('pointerdown',e=>{drag=true;touched=true;cancelAnimationFrame(raf);c.classList.add('drag');c.setPointerCapture(e.pointerId);at(e)});
+ c.addEventListener('pointermove',e=>{if(drag)at(e)});
+ const up=()=>{drag=false;c.classList.remove('drag')};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ c.addEventListener('keydown',e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d==null)return;e.preventDefault();touched=true;cancelAnimationFrame(raf);set(p+d)});
+ const calm=()=>document.documentElement.classList.contains('nm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting||touched||calm())return;io.disconnect();
+  const keys=[[0,50],[900,72],[1900,28],[2700,50]];const t0=performance.now()+400;
+  const step=now=>{if(touched)return;const t=now-t0;if(t<0){raf=requestAnimationFrame(step);return}let i=keys.findIndex(k=>k[0]>t);if(i<0){set(50);return}const [ta,va]=keys[i-1],[tb,vb]=keys[i];const k=(t-ta)/(tb-ta),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;set(va+(vb-va)*e);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)},{threshold:.55});io.observe(c);set(50)}}
+</script>
 <style>
 .contact{max-width:1100px;margin:0 auto;text-align:center}
 .contact h2{font-size:clamp(1.5rem,12vw,7rem)}.contact h2 em{white-space:nowrap}
@@ -507,7 +553,7 @@ const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
 /* ---------- works: tilted wall ---------- */
 const groups=[
  [['hot-2','HOT Cinema'],['hot-1','HOT Cinema'],['hot-3','HOT Cinema']],
- [['n01','Gallery · קבוצת ניסים בובליל'],['n03','Gallery · קבוצת ניסים בובליל']],
+ [['n01','Gallery · קבוצת ניסים בובליל'],['n03','Gallery · קבוצת ניסים בובליל'],['n19','Gallery · קבוצת ניסים בובליל']],
  [['laguna-1','Laguna'],['laguna-6','Laguna'],['laguna-3','Laguna'],['laguna-7','Laguna'],['laguna-5','Laguna'],['laguna-8','Laguna'],['laguna-2','Laguna'],['laguna-4','Laguna']],
  [['n08','טאוור בת ים · Landsman'],['n09','טאוור בת ים · Landsman'],['n10','טאוור בת ים · Landsman'],['n11','טאוור בת ים · Landsman'],['n12','טאוור בת ים · Landsman'],['n13','טאוור בת ים · Landsman'],['n14','טאוור בת ים · Landsman']],
  [['bdo-1','BDO Academy'],['bdo-2','BDO Academy'],['bdo-3','BDO Academy'],['bdo-4','BDO Academy'],['bdo-5','BDO Academy']],
@@ -518,13 +564,15 @@ const groups=[
  [['x001','001']],
  [['m01','בית להיוולד מחדש']],
  [['m02','LANA Personal Training'],['m03','LANA Personal Training']],
- [['m04','טסה · הבית של הממתקים'],['m05','טסה · הבית של הממתקים']],
+ [['m04','טסה · הבית של הממתקים'],['m05','טסה · הבית של הממתקים'],['m11','טסה · הבית של הממתקים']],
+ [['e01','החבר׳ה מהמושב']],
+ [['e02','תוצרת הארץ']],
  [['m06','Speedy Shine']],
  [['m07','Splash Pools']],
  [['m08','איסלנד בהובלת קלווין יואן']],
  [['m09','SpeedClean']]
 ];
-const capEn={'Gallery · קבוצת ניסים בובליל':'Gallery · Nissim Bublil Group','טאוור בת ים · Landsman':'Bat Yam Tower · Landsman','הר איתן משכנתאות':'Har Eitan Mortgages','כץ 9 · לביגדור':'Katz 9 · Lavigdor','שוק EAT':'Shuk EAT','בית להיוולד מחדש':'A Home to Be Reborn','טסה · הבית של הממתקים':'Tessa · The Home of Sweets','איסלנד בהובלת קלווין יואן':'Iceland, led by Calvin Yuan'};
+const capEn={'Gallery · קבוצת ניסים בובליל':'Gallery · Nissim Bublil Group','טאוור בת ים · Landsman':'Bat Yam Tower · Landsman','הר איתן משכנתאות':'Har Eitan Mortgages','כץ 9 · לביגדור':'Katz 9 · Lavigdor','שוק EAT':'Shuk EAT','בית להיוולד מחדש':'A Home to Be Reborn','טסה · הבית של הממתקים':'Tessa · The Home of Sweets','איסלנד בהובלת קלווין יואן':'Iceland, led by Calvin Yuan','החבר׳ה מהמושב':'HaChevre MeHaMoshav','תוצרת הארץ':'Totzeret HaAretz'};
 const cap=w=>R.lang==='en'?(capEn[w.c]||w.c):w.c;
 const flat=[];groups.forEach((g,gi)=>g.forEach(([f,c])=>flat.push({f,c,k:gi,pr:/^(laguna|sahar)|^m0[238]$/.test(f)})));
 const works=document.querySelector('.works'),wall=$('wall');let cols=[],nCols=0;
@@ -557,7 +605,7 @@ function buildWall(){
     cells.forEach(([c,r])=>grid[c][r]=bestA[c+','+r])}}
   const buckets=grid.map(col=>col.filter(v=>v!=null));
   /* polish: no two works of the same client touching (above/below, side by side, or across the loop seam) */
-  {const ARW={'bdo-1':1,'bdo-2':1,'bdo-3':1,'bdo-4':1,'bdo-5':1,'m01':1,'m02':.5625,'m03':.5625,'m04':.75,'m05':1.5,'m06':1,'m07':1,'m08':1,'m09':1,'n01':1,'n04':1,'n05':1,'n06':1,'n07':1,'n15':1,'n16':1,'n17':1,'n18':1,'shuk-1':1,'shuk-3':1.905,'x001':1};
+  {const ARW={'bdo-1':1,'bdo-2':1,'bdo-3':1,'bdo-4':1,'bdo-5':1,'m01':1,'m02':.5625,'m03':.5625,'m04':.75,'m05':1.5,'m06':1,'m07':1,'m08':1,'m09':1,'n01':1,'n04':1,'n05':1,'n06':1,'n07':1,'n15':1,'n16':1,'n17':1,'n18':1,'shuk-1':1,'shuk-3':1.905,'x001':1,'m11':.66,'n19':1,'e01':1,'e02':1};
    const H=i=>1/(ARW[flat[i].f]||.8)+.08;
    const spans=b=>{const o=[];let y=0;for(let rep=0;rep<2;rep++)for(const i of b){const h=H(i);o.push([y,y+h,flat[i].k]);y+=h}return o};
    const cost=B=>{let c=0;const S=B.map(spans);
@@ -632,7 +680,7 @@ love.addEventListener('mouseenter',()=>{if(!still())for(let i=0;i<6;i++)setTimeo
  const still=()=>R.classList.contains('nm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
  function order(){const src=[...wall.querySelectorAll('.col')].map(c=>{const a=[...c.querySelectorAll('.card')];return a.slice(0,a.length/2).map(b=>+b.dataset.i)});const all=[];for(let r=0;r<Math.max(...src.map(x=>x.length));r++)src.forEach(c=>{if(c[r]!=null)all.push(c[r])});return all}
  /* Tilted Tiles: a tilted wall of image columns scrolling past (React Bits Pro spec, natural image ratios) */
- const TAR={'bdo-1':1,'bdo-2':1,'bdo-3':1,'bdo-4':1,'bdo-5':1,'m01':1,'m02':.5625,'m03':.5625,'m04':.75,'m05':1.5,'m06':1,'m07':1,'m08':1,'m09':1,'n01':1,'n04':1,'n05':1,'n06':1,'n07':1,'n15':1,'n16':1,'n17':1,'n18':1,'shuk-1':1,'shuk-3':1.905,'x001':1};
+ const TAR={'bdo-1':1,'bdo-2':1,'bdo-3':1,'bdo-4':1,'bdo-5':1,'m01':1,'m02':.5625,'m03':.5625,'m04':.75,'m05':1.5,'m06':1,'m07':1,'m08':1,'m09':1,'n01':1,'n04':1,'n05':1,'n06':1,'n07':1,'n15':1,'n16':1,'n17':1,'n18':1,'shuk-1':1,'shuk-3':1.905,'x001':1,'m11':.66,'n19':1,'e01':1,'e02':1};
  const TT={columns:16,mColumns:8,tilesPerColumn:5,rowGap:8,columnGap:8,rotateX:0,rotateY:0,rotateZ:0,offsetX:0,planeWidth:280,planeHeight:260,stagger:20,duration:45,fadeTop:22,parallax:0,hoverSlowdown:.6};
  let ttGeo=null;let ttPlane=null,ttPx=0,ttPy=0,ttDx=0,ttDy=0,ttHov=-1;
  function build(){const W=innerWidth,H=innerHeight,n=Math.max(3,Math.round(W/260));
@@ -774,7 +822,7 @@ apply();
 /* ---------- works ring: vanilla port of a cylinder carousel ---------- */
 {const root=$('cc'),stage=$('ccStage'),cam=$('ccCam'),ring=$('ccRing');
  const picks=[];const seen=new Set();flat.forEach((w,i)=>{if(!seen.has(w.k)){seen.add(w.k);picks.push(i)}});
- const mob=()=>innerWidth<700;const AR={'bdo-1':1,'bdo-2':1,'bdo-3':1,'bdo-4':1,'bdo-5':1,'m01':1,'m02':.5625,'m03':.5625,'m04':.75,'m05':1.5,'m06':1,'m07':1,'m08':1,'m09':1,'n01':1,'n04':1,'n05':1,'n06':1,'n07':1,'n15':1,'n16':1,'n17':1,'n18':1,'shuk-1':1,'shuk-3':1.905,'x001':1},arOf=fi=>AR[flat[fi].f]||.8;let N,CW,CH,STEP,RAD,WS=[],ANG=[],TILT=-5,P=2500,GAP=25,T=8,OV=2.5,cards=[],fit=1;
+ const mob=()=>innerWidth<700;const AR={'bdo-1':1,'bdo-2':1,'bdo-3':1,'bdo-4':1,'bdo-5':1,'m01':1,'m02':.5625,'m03':.5625,'m04':.75,'m05':1.5,'m06':1,'m07':1,'m08':1,'m09':1,'n01':1,'n04':1,'n05':1,'n06':1,'n07':1,'n15':1,'n16':1,'n17':1,'n18':1,'shuk-1':1,'shuk-3':1.905,'x001':1,'m11':.66,'n19':1,'e01':1,'e02':1},arOf=fi=>AR[flat[fi].f]||.8;let N,CW,CH,STEP,RAD,WS=[],ANG=[],TILT=-5,P=2500,GAP=25,T=8,OV=2.5,cards=[],fit=1;
  const st={a:0,v:0,tg:null,dir:-1,hover:false,drag:null,yaw:0,pitch:0,px:0,py:0,inside:false,hold:0,intro:null,last:0,act:-1,sup:false};
  const clampN=(v,a,b)=>Math.min(b,Math.max(a,v)),wrapA=d=>((((d+180)%360)+360)%360)-180,TR=Math.PI/180;
  const RING=['laguna-6','hot-2','m02','laguna-7','hot-1','m09','laguna-2','m08','m03','hot-3','laguna-1','x001','n04','bdo-2','m04','n01'];
@@ -846,7 +894,7 @@ const T=[
  ['.logo img','alt','Danielle – home'],
  ['#mbtn','aria-label','Menu'],
  ['#mnav','aria-label','Main navigation'],
- ['#worksLink','text','Works'],['#mnav a[href="#about"]','text','About'],['#mnav a.cta','text','Let\'s talk'],
+ ['#worksLink','text','Works'],['#mnav a[href="#about"]','text','About'],['#mnav a.cta','text','Contact'],
  ['#top','aria-label','My works'],
  ['.wt h1','html','A small studio <em>for big ideas.</em><span class="sr"> – Danielle Haim, graphic designer</span>'],
  ['.cue','html','<span class="mouse"></span>Scroll down'],
@@ -864,6 +912,11 @@ const T=[
  ['#hallX','aria-label','Close works view'],
  ['#reviews','aria-label','Reviews'],
  ['#reviews h2','html','Now that you\'ve seen my work and gotten to know me,<br><em>here\'s what people say about me</em>'],
+ ['#aiera','aria-label','Standing out in the age of AI'],
+ ['#aiera h2','html','Stop looking <em>like everyone else!</em>'],
+ ['[data-t=ai1]','html','The most important thing in marketing is to stand out from the crowd.<br>When someone scrolls through social media and everything looks the same, the scroll just keeps going.<br>How will anyone notice your ad when it looks exactly like everyone else\'s?<br>Until there\'s that one that looks different. It doesn\'t have to be the loudest, the noisiest, in the boldest colors – it\'s enough that it doesn\'t look like&nbsp;an&nbsp;AI&nbsp;template.'],
+ ['#cmp','aria-label','Comparison: AI template vs. my design'],['[data-t=cmpA]','text','AI template'],['[data-t=cmpB]','text','My design'],
+ ['#cmp img:nth-child(1)','alt','My design – office for rent, Sahar Group'],['#cmp img:nth-child(2)','alt','A generic AI-template style ad'],
  ['#contact','aria-label','Contact'],
  ['#contact h2','html','Write to me and together we\'ll create<br><em>designs that stop the scroll.</em>'],
  ['#tools a[href^="https://wa.me"]','aria-label','Message me on WhatsApp'],['#tools a[href*="instagram"]','aria-label','My Instagram'],
